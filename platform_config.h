@@ -4,9 +4,9 @@
 //
 // ****************************************************************************
 
-//#define CPU_EMU       1  // standalone emulated CPU
+#define CPU_EMU       1  // standalone emulated CPU
 //#define CPU_6502      1  // standlone with 6502 CPU
-#define PET_32K       1  // inside PET
+//#define PET_32K       1  // inside PET
 
 //#define PET_16K       1  // inside PET
 

@@ -643,11 +643,11 @@ static uint8_t __not_in_flash("readMEM") readMEM(uint16_t address) {
 }
 
 static uint8_t __not_in_flash("read8000") read8000(uint16_t address) {
-  return HyperGfxRead(address-0x8000);
+  return HyperGfxRead(address);
 }
 
 static uint8_t __not_in_flash("read9000") read9000(uint16_t address) {
-  return HyperGfxRead(address-0x9000);
+  return HyperGfxRead(address);
 }
 
 static uint8_t __not_in_flash("readA000") readA000(uint16_t address) {
@@ -688,11 +688,11 @@ static void __not_in_flash("readNone") readNone(uint16_t address) {
 }
 
 static void __not_in_flash("read8000") read8000(uint16_t address) {
-  bus_pio->txf[bus_smr] = 0x100 | HyperGfxRead(address-0x8000);
+  bus_pio->txf[bus_smr] = 0x100 | HyperGfxRead(address);
 }
 
 static void __not_in_flash("read9000") read9000(uint16_t address) {
-  bus_pio->txf[bus_smr] = 0x100 | HyperGfxRead(address-0x9000);
+  bus_pio->txf[bus_smr] = 0x100 | HyperGfxRead(address);
 }
 
 static void __not_in_flash("readA000") readA000(uint16_t address) {
@@ -777,7 +777,7 @@ static  void __not_in_flash("readFuncTable") (*readFuncTable[16])(uint16_t)
   readNone, // f
 #else
   readMEM,  // 8
-  readMEM,  // 9
+  read9000,  // 9
   readMEM,  // a
   readMEM,  // b
   readMEM,  // c

@@ -6,10 +6,6 @@
 #include <string.h>
 #include <ctype.h>
 
-//extern "C" {
-//  #include "iopins.h"   
-//}
-
 #include "hdmi_framebuffer.h"
 #include "memmap.h"
 #include "gfx.h"
@@ -919,6 +915,7 @@ void __not_in_flash("HyperGfxHandleCmdQueue") HyperGfxHandleCmdQueue(void) {
                   // not a directory
                   if ( !(entry.fattrib & AM_DIR) ) {
     #ifdef PET
+
                     if ( (size > 4) && 
                          (filename[size-5] == '.' ) && 
                          (filename[size-4] == 'p' ) && 
